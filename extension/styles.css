@@ -1,0 +1,256 @@
+/* 
+ * Modern glassmorphism design for the floating AI Reply panel
+ * Uses liquid glass effect with subtle colors and rounded corners
+ */
+
+:host {
+  all: initial;
+}
+
+.ai-reply-panel {
+  position: fixed;
+  top: 100px;
+  right: 20px;
+  width: 340px;
+  
+  /* Glassmorphism effect */
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  
+  /* Subtle border and shadow */
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.08),
+    0 2px 8px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  
+  padding: 24px;
+  z-index: 999999;
+  
+  /* Typography */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  color: #1a1a1a;
+  
+  /* Smooth transitions */
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ai-reply-panel:hover {
+  box-shadow: 
+    0 12px 40px rgba(0, 0, 0, 0.12),
+    0 4px 12px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.ai-reply-header {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #000;
+  letter-spacing: -0.3px;
+}
+
+.ai-reply-input-group {
+  margin-bottom: 16px;
+}
+
+.ai-reply-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #4a4a4a;
+  letter-spacing: 0.3px;
+}
+
+.ai-reply-input,
+.ai-reply-textarea {
+  width: 100%;
+  padding: 12px 14px;
+  
+  /* Glass input effect */
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  
+  font-size: 14px;
+  color: #1a1a1a;
+  box-sizing: border-box;
+  
+  transition: all 0.2s ease;
+}
+
+.ai-reply-input:focus,
+.ai-reply-textarea:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.7);
+  border-color: rgba(0, 0, 0, 0.15);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.02);
+}
+
+.ai-reply-textarea {
+  resize: vertical;
+  min-height: 60px;
+  line-height: 1.5;
+}
+
+.ai-reply-button {
+  width: 100%;
+  padding: 14px;
+  
+  /* Minimal dark button */
+  background: rgba(0, 0, 0, 0.85);
+  color: white;
+  
+  border: none;
+  border-radius: 12px;
+  
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.ai-reply-button:hover {
+  background: rgba(0, 0, 0, 0.95);
+  transform: translateY(-1px);
+  box-shadow: 
+    0 6px 16px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.ai-reply-button:active {
+  transform: translateY(0);
+}
+
+.ai-reply-button:disabled {
+  background: rgba(0, 0, 0, 0.3);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.ai-reply-results {
+  margin-top: 20px;
+  max-height: 400px;
+  overflow-y: auto;
+  
+  /* Custom scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+}
+
+.ai-reply-results::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ai-reply-results::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ai-reply-results::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+
+.ai-reply-suggestion {
+  /* Glass card effect */
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  
+  padding: 14px;
+  border-radius: 14px;
+  margin-bottom: 10px;
+  
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  
+  transition: all 0.2s ease;
+}
+
+.ai-reply-suggestion:hover {
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.ai-reply-suggestion-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 8px;
+}
+
+.ai-reply-suggestion-text {
+  margin-bottom: 10px;
+  line-height: 1.5;
+  color: #1a1a1a;
+  font-size: 13px;
+}
+
+.ai-reply-insert-btn {
+  padding: 8px 16px;
+  
+  /* Minimal insert button */
+  background: rgba(0, 0, 0, 0.75);
+  color: white;
+  
+  border: none;
+  border-radius: 8px;
+  
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  
+  transition: all 0.2s ease;
+}
+
+.ai-reply-insert-btn:hover {
+  background: rgba(0, 0, 0, 0.9);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.ai-reply-insert-btn:active {
+  transform: translateY(0);
+}
+
+.ai-reply-error {
+  color: #d32f2f;
+  font-size: 12px;
+  margin-top: 12px;
+  padding: 12px 14px;
+  
+  background: rgba(255, 0, 0, 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  
+  border: 1px solid rgba(255, 0, 0, 0.15);
+  border-radius: 10px;
+  line-height: 1.5;
+}
+
+.ai-reply-loading {
+  color: #666;
+  font-size: 12px;
+  margin-top: 12px;
+  font-style: normal;
+  text-align: center;
+  padding: 8px;
+  letter-spacing: 0.3px;
+}
+

@@ -1,0 +1,40 @@
+# Environment variables (NEVER commit these!)
+.env
+*.env
+server/.env
+
+# Node modules
+node_modules/
+server/node_modules/
+
+# Railway
+.railway/
+server/.railway/
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# Logs
+*.log
+npm-debug.log*
+logs/
+
+# Backups
+*.backup
+*.bak
+
+# Extension backup
+extension/*.backup
+
+# Temporary files
+*.tmp
+.cache/
